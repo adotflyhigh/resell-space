@@ -1,0 +1,13 @@
+# Dependencies (none needed — this server uses Node.js built-in modules only)
+node_modules/
+
+# Live shop data — orders, reviews, chats, and the owner passcode hash change
+# while the shop runs, so they are not committed to Git.
+data/*.json
+# ...except products.json, which holds saved shop state (Balenciaga Track = Sold).
+!data/products.json
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

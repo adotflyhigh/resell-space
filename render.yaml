@@ -1,0 +1,15 @@
+# Render Blueprint — deploys Resell Space as a free Node web service.
+# Put this whole folder on GitHub, then in Render: New > Blueprint, pick the repo.
+# Render reads this file and creates the service for you.
+services:
+  - type: web
+    name: resell-space
+    runtime: node
+    plan: free
+    # No build step needed — the server uses Node.js built-in modules only, no npm install.
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
