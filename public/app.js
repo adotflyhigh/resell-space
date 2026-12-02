@@ -77,7 +77,7 @@ function openViewer(id) {
 }
 function setView(id, i) {
   const p = PRODUCTS.find((x) => x.id === id); viewIdx = i;
-  document.getElementById('viewPhoto').innerHTML = '<img src="/photos/' + p.id + '-' + p.views[i].toLowerCase() + '.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/'+p.id+'-'+p.views[i].toLowerCase()+'.jpg';}else{this.remove();}"><span>' + esc(p.views[i]) + ' view<br>' + esc(p.brand) + ' · ' + esc(p.name) + '</span>';
+  document.getElementById('viewPhoto').innerHTML = `<img src="/photos/${p.id}-${p.views[i].toLowerCase()}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/${p.id}-${p.views[i].toLowerCase()}.jpg';}else{this.remove();}"><span>${esc(p.views[i])} view<br>${esc(p.brand)} · ${esc(p.name)}</span>`;
   document.querySelectorAll('#viewerSheet .tab').forEach((t, j) => t.classList.toggle('active', j === i));
 }
 function zoomIn() { zoom = Math.min(3.5, zoom + 0.5); applyZoom(); }
