@@ -24,7 +24,7 @@ function renderGrid() {
   document.getElementById('count').textContent = list.length + ' Pieces Live';
   document.getElementById('grid').innerHTML = list.map((p) => `
     <div class="card" data-id="${p.id}">
-      <div class="photo"><img src="/photos/${p.id}-front.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.remove()"><span>${esc(p.num)} · ${esc(p.brand)}<br>${esc(p.name)}</span></div>
+      <div class="photo"><img src="/photos/${p.id}-front.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/${p.id}-front.jpg';}else{this.remove();}"><span>${esc(p.num)} · ${esc(p.brand)}<br>${esc(p.name)}</span></div>
       <h3>${esc(p.name)} — ${esc(p.color)}</h3>
       <div class="price">${money(p.price)} · Size ${esc(p.size)}</div>
       <div class="meta">${esc(p.desc)}</div>
@@ -48,7 +48,7 @@ function openViewer(id) {
   sheet.innerHTML = `
     <button class="btn small ghost" onclick="closeViewer()">Close</button>
     <h3>${esc(p.num)} · ${esc(p.name)} — ${esc(p.color)}</h3>
-    <div class="photo zoom" id="viewPhoto" style="height:260px;font-size:18px"><img src="/photos/${p.id}-${p.views[0].toLowerCase()}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.remove()"><span>${esc(p.views[0])} view<br>${esc(p.brand)} · ${esc(p.name)}</span></div>
+    <div class="photo zoom" id="viewPhoto" style="height:260px;font-size:18px"><img src="/photos/${p.id}-${p.views[0].toLowerCase()}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/${p.id}-${p.views[0].toLowerCase()}.jpg';}else{this.remove();}"><span>${esc(p.views[0])} view<br>${esc(p.brand)} · ${esc(p.name)}</span></div>
     <p>${p.views.map((v, i) => `<button class="tab ${i === 0 ? 'active' : ''}" onclick="setView('${p.id}',${i})">${esc(v)}</button>`).join('')}</p>
     <p><button class="btn small" onclick="zoomIn()">Zoom +</button> <button class="btn small" onclick="zoomOut()">Zoom −</button> <span id="zoomLabel">1.0×</span></p>
     <p>${esc(p.desc)}</p>
@@ -77,7 +77,7 @@ function openViewer(id) {
 }
 function setView(id, i) {
   const p = PRODUCTS.find((x) => x.id === id); viewIdx = i;
-  document.getElementById('viewPhoto').innerHTML = '<img src="/photos/' + p.id + '-' + p.views[i].toLowerCase() + '.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.remove()"><span>' + esc(p.views[i]) + ' view<br>' + esc(p.brand) + ' · ' + esc(p.name) + '</span>';
+  document.getElementById('viewPhoto').innerHTML = '<img src="/photos/' + p.id + '-' + p.views[i].toLowerCase() + '.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/'+p.id+'-'+p.views[i].toLowerCase()+'.jpg';}else{this.remove();}"><span>' + esc(p.views[i]) + ' view<br>' + esc(p.brand) + ' · ' + esc(p.name) + '</span>';
   document.querySelectorAll('#viewerSheet .tab').forEach((t, j) => t.classList.toggle('active', j === i));
 }
 function zoomIn() { zoom = Math.min(3.5, zoom + 0.5); applyZoom(); }
